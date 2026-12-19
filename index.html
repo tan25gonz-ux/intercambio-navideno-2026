@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18392d">
+<title>Intercambio navideño 2026</title>
+<style>
+:root{color-scheme:dark;--ink:#fff6e5;--gold:#efd18a;--muted:#b8c9bb}
+*{box-sizing:border-box}body{min-height:100svh;margin:0;display:grid;place-items:center;padding:30px 18px;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at top left,#345e45,transparent 45%),radial-gradient(ellipse at bottom right,#633a2c,transparent 50%),#112a22}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:radial-gradient(circle,#fff6da 1px,transparent 1.5px),radial-gradient(circle,#e9c26f 1px,transparent 1.7px);background-size:91px 103px,137px 121px;background-position:8px 20px,42px 64px}
+main{width:min(100%,460px);position:relative;text-align:center}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase;margin:0 0 19px}
+.card{background:linear-gradient(155deg,#284639f5,#112b21f5);border:1px solid #efd18a55;border-radius:30px;padding:35px 30px 28px;box-shadow:0 24px 85px #07130c80;position:relative;overflow:hidden}.card:before{content:"";position:absolute;top:0;left:15%;right:15%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.gift{margin:auto;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle,#eaca7440,#eaca7409);border:1px solid #eaca7440;box-shadow:0 0 35px #eaca741f}
+h1{font:700 clamp(32px,9vw,45px)/1.08 Georgia,serif;letter-spacing:-1.5px;margin:22px 0 13px}h1 span,.recipient{color:var(--gold)}.intro{color:var(--muted);margin:0 auto 27px;max-width:300px}
+form{display:grid;gap:15px;text-align:left}label{display:block;font-weight:650;color:#efe6d1;font-size:13px;margin-bottom:6px}input{width:100%;padding:15px 14px;border:1px solid #b5cbbb38;border-radius:13px;background:#0d2119b0;font:inherit;color:#fff;outline:none}input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #efd18a20}input::placeholder{color:#8ca497}
+button{font:inherit;font-weight:800;cursor:pointer;border-radius:13px;padding:15px;transition:transform .2s;border:0}button:hover{transform:translateY(-2px)}button:active{transform:translateY(1px)}button:focus-visible{outline:2px solid white;outline-offset:3px}button:disabled{opacity:.6;cursor:wait}.primary{background:linear-gradient(100deg,#ffdc8a,#e4af50);color:#2b2112;box-shadow:0 10px 24px #efc26728;margin-top:4px}.secondary{width:100%;color:var(--gold);border:1px solid #efd18a55;background:transparent;margin-top:24px}
+.status{font-size:13px;color:#c5e6bd;background:#7abb6a15;border:1px solid #7abb6a35;padding:12px;border-radius:12px}.error{color:#ffc4b8;font-size:13px;margin:0}.error:empty,[hidden]{display:none!important}.lock,.footer{color:#a6b7a7;font-size:12px;margin:22px 0 0}.result{animation:appear .4s ease both}.result h2{font-size:18px;margin:24px 0 0}.recipient{font:700 clamp(34px,10vw,50px)/1.1 Georgia,serif;overflow-wrap:anywhere;margin:20px 0}.result p{color:var(--muted)}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:380px){.card{padding:28px 19px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main>
+<p class="eyebrow">✦ Navidad 2026 ✦</p>
+<section class="card" aria-label="Intercambio de regalos">
+<div id="entry"><div class="gift" aria-hidden="true">🎁</div><h1>Intercambio<br><span>navideño</span></h1><p class="intro">Descubre en secreto a quién le vas a regalar esta Navidad.</p>
+<form id="form" novalidate>
+<div><label for="name">Tu nombre</label><input id="name" type="text" autocomplete="given-name" placeholder="Escribe tu nombre" maxlength="80" required></div>
+<div id="code-row"><label for="code">Tu código personal</label><input id="code" type="password" autocomplete="off" spellcheck="false" placeholder="Pega el código que recibiste" required></div>
+<div id="token-status" class="status" hidden>✓ Enlace personal recibido</div>
+<p id="error" class="error" role="alert"></p><button class="primary" id="reveal" type="submit">Descubrir mi regalo ✨</button>
+</form><p class="lock">🔒 Tu resultado es privado. No compartas tu enlace.</p></div>
+<div class="result" id="result" hidden><div class="gift" aria-hidden="true">🎄</div><h2>¡<span id="giver"></span>, te toca regalarle a...!</h2><div class="recipient" id="recipient" tabindex="-1" aria-live="polite"></div><p>Guarda el secreto hasta el día del intercambio.</p><button class="secondary" id="hide" type="button">Ocultar mi resultado</button></div>
+</section><p class="footer">Que esta Navidad nos encuentre juntos. ♥</p>
+</main>
+<script>
+'use strict';
+const records = [{"id":"vgo6TWga-EKJXthJ","iv":"FKqu0Af0qJbuB5pc","data":"2jZZh1YzOxw_NWPQjXk9gx811YUmdElYY2xU2QYGxS4HnfknRAqW7ClVXSEI0yS2MjVdpIWysXo"},{"id":"8U73KDDjigAJcmax","iv":"K746DQST_bna9mmB","data":"INMKypcG4W44ZqXwMKuwvLOACVbjcus61UebjKousTaRgnG-LNKqGgoQmFqP4ayklXrbHSniees"},{"id":"UPHba14x3BBsN7or","iv":"zpsCoKBOb2KFQKjV","data":"_jqyimG_EB9QoKA9qoBRkOXdvitPo0yWuRGsGQjM0ce_4eGWc5-RQGYEvZ76f2EPi4S7UZA"},{"id":"Tykhr4FiKLepIUTZ","iv":"Qf670P4tkZAeGI1R","data":"LaZ60jm3MwsUsXeNz9i1AK0EGg9uS7ov2enxqprka5bArqM0OV4zr5XOfeUhsvYO4926R7Wg"},{"id":"wx2VPczL3aFdNiB2","iv":"8Rl-FoxCUvkWrPxN","data":"IXGL6FiINmSA44ll27lqBX6O9pveQyQUwaQjmW99okN6RR7ChaYtrGXmyggcl6TDuJrErUdnDe0K"},{"id":"2MiEmbU2z6KGSRwn","iv":"j7fOwMYD_ujcetk8","data":"AYy0Olyj9QPz_RMNt9hgNuiudze1xHHp_-Mo46LXrC39pKmf9bASn07Uw3zDlSz99iqP-arqqZ0H"},{"id":"8DPvtIQBGl66Difi","iv":"x7fsMVJP46rLBQoj","data":"S2vTv_6xYWOTKiOYipk23qWnHHxwlLCd_MI34zfn9NRpxABSVwepCcQ50S9dxcVBwjxGpeW2ZsbN"},{"id":"N7e3wPFAEnScgnPq","iv":"BsS8FBV7M-77LJhc","data":"q0PQCNEEP0xK7erMp5XafRdnEiPSHA14LsA5NwocQZLHajIfC32FdePy8jJTK7Wa7KgM6UpDzOU"}];
+const $=id=>document.getElementById(id);
+const norm=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLocaleLowerCase('es');
+const decode=value=>Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(value.length/4)*4,'=')),c=>c.charCodeAt(0));
+let personalCode='';
+function showCode(){$('code-row').hidden=Boolean(personalCode);$('token-status').hidden=!personalCode}
+function readLink(){const value=new URLSearchParams(location.hash.slice(1)).get('clave')||'';if(value){personalCode=value;try{history.replaceState(null,'',location.pathname+location.search)}catch{}}showCode()}
+readLink();
+async function reveal(code,enteredName){
+if(!/^[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{43}$/.test(code))throw Error('Revisa tu código personal.');
+const [id,key]=code.split('.');const rec=records.find(x=>x.id===id);if(!rec)throw Error('Revisa tu código personal.');
+if(!crypto.subtle)throw Error('Abre la página publicada mediante HTTPS.');
+let data;try{const secret=await crypto.subtle.importKey('raw',decode(key),{name:'AES-GCM'},false,['decrypt']);const plaintext=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(rec.iv),additionalData:new TextEncoder().encode(id),tagLength:128},secret,decode(rec.data));data=JSON.parse(new TextDecoder().decode(plaintext))}catch{throw Error('El código no es válido. Verifica tu enlace.')}
+if(norm(data.giver)!==norm(enteredName))throw Error('Ese nombre no coincide con el enlace. Escríbelo tal como lo conoce el organizador.');
+return data;
+}
+$('form').addEventListener('submit',async e=>{e.preventDefault();$('error').textContent='';const name=$('name').value.trim(),code=personalCode||$('code').value.trim();if(!name||!code){$('error').textContent='Escribe tu nombre y utiliza tu enlace o código personal.';return}
+const button=$('reveal');button.disabled=true;button.textContent='Descubriendo…';try{const data=await reveal(code,name);$('giver').textContent=data.giver;$('recipient').textContent=data.recipient;$('entry').hidden=true;$('result').hidden=false;$('recipient').focus()}catch(error){$('error').textContent=error.message}finally{button.disabled=false;button.textContent='Descubrir mi regalo ✨'}});
+$('hide').addEventListener('click',()=>{$('giver').textContent='';$('recipient').textContent='';$('result').hidden=true;$('entry').hidden=false;$('form').reset();$('error').textContent='';personalCode='';showCode();$('name').focus()});
+</script></body></html>
