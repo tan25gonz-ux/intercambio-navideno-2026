@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18392d"><meta name="robots" content="noindex,nofollow">
+<title>Administración · Intercambio navideño 2026</title>
+<style>
+:root{color-scheme:dark;--ink:#fff6e5;--gold:#efd18a;--muted:#b8c9bb;--line:#efd18a38}
+*{box-sizing:border-box}body{min-height:100svh;margin:0;display:grid;place-items:center;padding:28px 18px;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at top left,#345e45,transparent 45%),radial-gradient(ellipse at bottom right,#633a2c,transparent 50%),#112a22}
+main{width:min(100%,760px);margin:auto}.eyebrow{text-align:center;color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase;margin:0 0 18px}
+.card{background:linear-gradient(155deg,#284639f5,#112b21f5);border:1px solid #efd18a55;border-radius:25px;padding:30px;box-shadow:0 24px 85px #07130c80}
+.login{max-width:440px;margin:auto;text-align:center}.icon{font-size:32px;display:grid;place-items:center;margin:0 auto 15px;width:72px;height:72px;border-radius:50%;border:1px solid var(--line);background:#efd18a13}
+h1,h2{font:700 clamp(26px,5vw,35px)/1.1 Georgia,serif;margin:0 0 12px;color:var(--gold)}p{color:var(--muted);margin:0 0 22px}
+form{text-align:left;display:grid;gap:12px}label{font-weight:650;font-size:13px;color:#f1e7d1}input{font:inherit;width:100%;min-width:0;padding:14px;border:1px solid #b5cbbb38;border-radius:12px;background:#0d2119b0;color:#fff;outline:none}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #efd18a20}
+button,a{font:inherit}button{cursor:pointer;border:0;border-radius:11px;font-weight:800;padding:13px 15px;transition:transform .2s}
+button:hover{transform:translateY(-1px)}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}button:disabled{opacity:.65;cursor:wait}
+.primary{color:#2b2112;background:linear-gradient(100deg,#ffdc8a,#e4af50);box-shadow:0 10px 24px #efc26728}.secondary{border:1px solid var(--line);color:var(--gold);background:transparent;white-space:nowrap}
+.error{color:#ffc4b8;font-size:13px;margin:0}.error:empty,[hidden]{display:none!important}.nav{text-align:center;margin:18px 0 0}.nav a{color:var(--gold);font-size:13px}
+.header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:22px}.header p{margin:0;font-size:14px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-bottom:20px}
+.stat{background:#0c221b8c;border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--muted);font-size:13px}.stat strong{display:block;font-size:27px;line-height:1.2;color:var(--gold)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:13px 14px;border-bottom:1px solid #f0e0a51a;overflow-wrap:anywhere}th{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);background:#0c221b80}td{font-weight:550}td:nth-child(2){color:#e9c775}tr:last-child td{border-bottom:0}
+.note{color:#a9bcab;margin:16px 0 0;font-size:12px}.mask{color:#b3c7b7;font-size:12px;text-align:center;margin:18px 0 0}
+@media(max-width:530px){.card{padding:22px 16px}.header{flex-direction:column}.header .secondary{align-self:stretch}.stat{padding:11px}th,td{padding:11px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<main><p class="eyebrow">✦ Navidad 2026 ✦</p>
+<section id="login" class="card login">
+<div class="icon" aria-hidden="true">🔐</div><h1>Administración</h1><p>Accede a las asignaciones del intercambio.</p>
+<form id="login-form"><label for="password">Contraseña de administrador</label><input type="password" id="password" autocomplete="current-password" placeholder="Escribe tu contraseña" required><p class="error" id="error" role="alert"></p><button id="unlock" type="submit" class="primary">Consultar sorteo</button></form><p class="mask">Acceso exclusivo para el organizador.</p>
+</section>
+<section id="panel" class="card" hidden>
+<div class="header"><div><h2>Sorteo completo</h2><p>Asignaciones originales del intercambio navideño.</p></div><button type="button" class="secondary" id="lock">Cerrar sesión</button></div>
+<div class="stats"><div class="stat"><strong id="participants"></strong>Participantes</div><div class="stat"><strong id="unique"></strong>Destinatarios únicos</div></div>
+<div class="table-wrap"><table><thead><tr><th>Quién regala</th><th>A quién regala</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note" id="verification"></p><p class="note">Este panel no registra si alguien ya consultó su resultado.</p>
+</section><div class="nav"><a href="./">← Volver al intercambio</a></div></main>
+<script>
+'use strict';
+const sealed={"salt":"0NfPhinx2BRVtwRPP6BqxAU8IKlv-t3FMdnDor4MHgk","iv":"ziKHrEtNyIZjCoOR","iterations":1000000,"data":"ulfrgZEZI31AZTGNRgwwn3BP0bBkdL9TZd9LGz720E92jbnRBT99580e_-LcwTWHF9ICI5Y1jyn8njgpLdPPoZbwcZ1i11iT_lcWkMuaP79eGx4MNk1EqXGG5f7ABVajLoaHu69czUmOaKsBeD6SdvfNPqYftZMdZnJ3ejOfoRdT8WMFcNMqjpQM27jkBKCnMi2wXG-JFN7-1k6OODH_85QZMUchAGbbMOneLLl80kOWBghtvwa7hk8H5bghijdtVI43ZVZEGmPt77v0fWM-2Dxyu8C7z4YV0AS4WYdEsg5AvkQEkXKSEBs26PYr_IrNwGRR6GWWyv1c-eKkKHfogiCzIa3xzw5poSBAijvMSaEnoPQhBXnDILdGy5pL_ss2uBpIjK0_svKnJDNX9G3rVEBkZoFnNaZT5UZsqdfYhGzsf1Qj86hzcYbq7PCjyd8g-GX5CzLUUg"};
+const $=id=>document.getElementById(id);
+const decode=value=>Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(value.length/4)*4,'=')),c=>c.charCodeAt(0));
+const encoder=new TextEncoder();
+async function openDraw(password){
+  if(!crypto.subtle)throw Error('Abre la página mediante HTTPS.');
+  const raw=await crypto.subtle.importKey('raw',encoder.encode(password),{name:'PBKDF2'},false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:decode(sealed.salt),iterations:sealed.iterations,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['decrypt']);
+  try{
+    const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(sealed.iv),additionalData:encoder.encode('intercambio-navideno-2026-admin-v1'),tagLength:128},key,decode(sealed.data));
+    const list=JSON.parse(new TextDecoder().decode(bytes));
+    if(!Array.isArray(list)||!list.every(item=>typeof item.giver==='string'&&typeof item.recipient==='string'))throw Error('invalid');
+    return list;
+  }catch{throw Error('Contraseña incorrecta. Inténtalo de nuevo.')}
+}
+function showPanel(list){
+  $('password').value='';$('rows').replaceChildren();
+  for(const item of list){const tr=document.createElement('tr'),giver=document.createElement('td'),receiver=document.createElement('td');giver.textContent=item.giver;receiver.textContent=item.recipient;tr.append(giver,receiver);$('rows').append(tr)}
+  $('participants').textContent=list.length;const count=new Set(list.map(x=>x.recipient)).size;$('unique').textContent=count;
+  const valid=count===list.length&&new Set(list.map(x=>x.giver)).size===list.length&&list.every(x=>x.giver!==x.recipient);
+  $('verification').textContent=valid?'✓ Sorteo válido: sin destinatarios duplicados y sin autosorteos.':'Advertencia: se detectaron inconsistencias en el sorteo.';
+  $('login').hidden=true;$('panel').hidden=false;$('lock').focus();
+}
+function lockPanel(){$('rows').replaceChildren();$('participants').textContent='';$('unique').textContent='';$('verification').textContent='';$('panel').hidden=true;$('login').hidden=false;$('password').value='';$('error').textContent='';$('password').focus()}
+$('login-form').addEventListener('submit',async e=>{e.preventDefault();$('error').textContent='';const pw=$('password').value;if(!pw)return;const btn=$('unlock');btn.disabled=true;btn.textContent='Verificando…';try{showPanel(await openDraw(pw))}catch(err){$('error').textContent=err.message;$('password').focus()}finally{btn.disabled=false;btn.textContent='Consultar sorteo'}});
+$('lock').addEventListener('click',lockPanel);
+window.addEventListener('pagehide',()=>{if(!$('panel').hidden)lockPanel()});
+</script></body></html>
