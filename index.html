@@ -24,16 +24,19 @@ button{font:inherit;font-weight:800;cursor:pointer;border-radius:13px;padding:15
 <div id="entry"><div class="gift" aria-hidden="true">🎁</div><h1>Intercambio<br><span>navideño</span></h1><p class="intro">Descubre en secreto a quién le vas a regalar esta Navidad.</p>
 <form id="form" novalidate>
 <div><label for="name">Tu nombre</label><input id="name" type="text" autocomplete="given-name" placeholder="Escribe tu nombre" maxlength="80" required></div>
-<div id="code-row"><label for="code">Tu código personal</label><input id="code" type="password" autocomplete="off" spellcheck="false" placeholder="Pega el código que recibiste" required></div>
+<div id="code-row"><label for="code">Tu contraseña</label><input id="code" type="password" autocomplete="off" spellcheck="false" placeholder="Escribe tu contraseña" maxlength="80" required></div>
 <div id="token-status" class="status" hidden>✓ Enlace personal recibido</div>
 <p id="error" class="error" role="alert"></p><button class="primary" id="reveal" type="submit">Descubrir mi regalo ✨</button>
-</form><p class="lock">🔒 Tu resultado es privado. No compartas tu enlace.</p></div>
+</form><p class="lock">🔒 Tu resultado es privado. No compartas tu contraseña.</p></div>
 <div class="result" id="result" hidden><div class="gift" aria-hidden="true">🎄</div><h2>¡<span id="giver"></span>, te toca regalarle a...!</h2><div class="recipient" id="recipient" tabindex="-1" aria-live="polite"></div><p>Guarda el secreto hasta el día del intercambio.</p><button class="secondary" id="hide" type="button">Ocultar mi resultado</button></div>
 </section><p class="footer">Que esta Navidad nos encuentre juntos. ♥</p>
 </main>
 <script>
 'use strict';
 const records = [{"id":"vgo6TWga-EKJXthJ","iv":"FKqu0Af0qJbuB5pc","data":"2jZZh1YzOxw_NWPQjXk9gx811YUmdElYY2xU2QYGxS4HnfknRAqW7ClVXSEI0yS2MjVdpIWysXo"},{"id":"8U73KDDjigAJcmax","iv":"K746DQST_bna9mmB","data":"INMKypcG4W44ZqXwMKuwvLOACVbjcus61UebjKousTaRgnG-LNKqGgoQmFqP4ayklXrbHSniees"},{"id":"UPHba14x3BBsN7or","iv":"zpsCoKBOb2KFQKjV","data":"_jqyimG_EB9QoKA9qoBRkOXdvitPo0yWuRGsGQjM0ce_4eGWc5-RQGYEvZ76f2EPi4S7UZA"},{"id":"Tykhr4FiKLepIUTZ","iv":"Qf670P4tkZAeGI1R","data":"LaZ60jm3MwsUsXeNz9i1AK0EGg9uS7ov2enxqprka5bArqM0OV4zr5XOfeUhsvYO4926R7Wg"},{"id":"wx2VPczL3aFdNiB2","iv":"8Rl-FoxCUvkWrPxN","data":"IXGL6FiINmSA44ll27lqBX6O9pveQyQUwaQjmW99okN6RR7ChaYtrGXmyggcl6TDuJrErUdnDe0K"},{"id":"2MiEmbU2z6KGSRwn","iv":"j7fOwMYD_ujcetk8","data":"AYy0Olyj9QPz_RMNt9hgNuiudze1xHHp_-Mo46LXrC39pKmf9bASn07Uw3zDlSz99iqP-arqqZ0H"},{"id":"8DPvtIQBGl66Difi","iv":"x7fsMVJP46rLBQoj","data":"S2vTv_6xYWOTKiOYipk23qWnHHxwlLCd_MI34zfn9NRpxABSVwepCcQ50S9dxcVBwjxGpeW2ZsbN"},{"id":"N7e3wPFAEnScgnPq","iv":"BsS8FBV7M-77LJhc","data":"q0PQCNEEP0xK7erMp5XafRdnEiPSHA14LsA5NwocQZLHajIfC32FdePy8jJTK7Wa7KgM6UpDzOU"}];
+const passwordRecords = [{"id":"AwhxLF8yh03ZvEIkNoOqlQ","iv":"aqMaYZdTfEcc-5LY","data":"v4g3dWYPeWE4QkEOKJ_YIxcxIKy2490b-Zgy2DRYXbJfU4_Jj4SUEytc2at6P9QUk2nCqYW9Hq0"},{"id":"Vd8Ff_BofWUmw2vEyD_E8A","iv":"LYn8lck29SQ_jbI1","data":"JDDp8O3idNOMNHp26GUk4Wfk7RmC4sw9CpTbBOvYOhqIRSTlJr7k4K40Imn3hIP_zw0a4YEx3GkN"},{"id":"qqfX_WJ4o41osv_AaRTE5g","iv":"YrbOIpyn-aG-Ik3L","data":"3BrPzCBwnrlim667UpETbbasCUspXFAeA8zYcqRoxwI1KyqJeKNBZpIqTkHNTPtz478QVEw"},{"id":"pQQ0ffXqX2A9rRRFqgmyXA","iv":"4tlFNkznWtqZ0PEk","data":"QRg5e7fZ1333rUTFaBl7hcOGpXuX0xAG_yBG_K-bpdLy_99fA3-lhyVjz9YAdZsW59BnQOz2uLM"},{"id":"e30oR7iAwXoaP-nTrPkyVA","iv":"r8Hohp-zp2yRyWEM","data":"c5ix1PBkSjTC3JzOwAUTgOcLkcqmOdJcmsL6Mzi3lNfsILQBXy0S4wLAvUSs3z2-7JYgwBFDjxJf"},{"id":"X5Yto2UDO2_26wVuySeY0Q","iv":"eho3-j2suyV40PX3","data":"OrpEgrCRAcjum1padXYaD9vG40TX4N-V9Z1clVDA2K72FE-YLYto7fDKL2XP20VrtDRYhH5F8SV2"},{"id":"NxfCNx6R62hVOkC3y1pueg","iv":"6PhRT8sZA0fBDW3L","data":"4xsOU7x76v_1eZys0kk8EDREMy3Too8pIgfojxCxshLd163uGaWsVJ0ixOuLHl9ZxG7Q-3Sn"},{"id":"26yBNdezmEMNekfGru1l0w","iv":"VhqKakU9i_XTFW3s","data":"FbfV0O3ZJvXFFJlNrgK2mORY5JFig_svP82jO246XkVchkyNSJChu2RTVaqKQpkVT1VENT4frUQ"}];
+const passwordSalt = '4phAmvTOLuaeYJMBMnij-iKEI6AUnv5R51Fr33rPcvE';
+const passwordIterations = 700000;
 const $=id=>document.getElementById(id);
 const norm=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLocaleLowerCase('es');
 const decode=value=>Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(value.length/4)*4,'=')),c=>c.charCodeAt(0));
@@ -41,7 +44,24 @@ let personalCode='';
 function showCode(){$('code-row').hidden=Boolean(personalCode);$('token-status').hidden=!personalCode}
 function readLink(){const value=new URLSearchParams(location.hash.slice(1)).get('clave')||'';if(value){personalCode=value;try{history.replaceState(null,'',location.pathname+location.search)}catch{}}showCode()}
 readLink();
+const encode64=value=>btoa(String.fromCharCode(...value)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function revealPassword(password,enteredName){
+  if(!crypto.subtle)throw Error('Abre la página publicada mediante HTTPS.');
+  const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(JSON.stringify([norm(enteredName),norm(password)])),{name:'PBKDF2'},false,['deriveBits']);
+  const key=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:decode(passwordSalt),iterations:passwordIterations,hash:'SHA-256'},raw,256));
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',key));
+  const id=encode64(hash.slice(0,16)),rec=passwordRecords.find(r=>r.id===id);
+  if(!rec)throw Error('El nombre o la contraseña no coinciden. Inténtalo de nuevo.');
+  try{
+    const secret=await crypto.subtle.importKey('raw',key,{name:'AES-GCM'},false,['decrypt']);
+    const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(rec.iv),additionalData:new TextEncoder().encode(id),tagLength:128},secret,decode(rec.data));
+    const data=JSON.parse(new TextDecoder().decode(bytes));
+    if(norm(data.giver)!==norm(enteredName))throw Error('invalid');
+    return data;
+  }catch{throw Error('El nombre o la contraseña no coinciden. Inténtalo de nuevo.')}
+}
 async function reveal(code,enteredName){
+if(!personalCode&&!/^[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{43}$/.test(code))return revealPassword(code,enteredName);
 if(!/^[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{43}$/.test(code))throw Error('Revisa tu código personal.');
 const [id,key]=code.split('.');const rec=records.find(x=>x.id===id);if(!rec)throw Error('Revisa tu código personal.');
 if(!crypto.subtle)throw Error('Abre la página publicada mediante HTTPS.');
@@ -49,7 +69,7 @@ let data;try{const secret=await crypto.subtle.importKey('raw',decode(key),{name:
 if(norm(data.giver)!==norm(enteredName))throw Error('Ese nombre no coincide con el enlace. Escríbelo tal como lo conoce el organizador.');
 return data;
 }
-$('form').addEventListener('submit',async e=>{e.preventDefault();$('error').textContent='';const name=$('name').value.trim(),code=personalCode||$('code').value.trim();if(!name||!code){$('error').textContent='Escribe tu nombre y utiliza tu enlace o código personal.';return}
+$('form').addEventListener('submit',async e=>{e.preventDefault();$('error').textContent='';const name=$('name').value.trim(),code=personalCode||$('code').value.trim();if(!name||!code){$('error').textContent='Escribe tu nombre y tu contraseña.';return}
 const button=$('reveal');button.disabled=true;button.textContent='Descubriendo…';try{const data=await reveal(code,name);$('giver').textContent=data.giver;$('recipient').textContent=data.recipient;$('entry').hidden=true;$('result').hidden=false;$('recipient').focus()}catch(error){$('error').textContent=error.message}finally{button.disabled=false;button.textContent='Descubrir mi regalo ✨'}});
 $('hide').addEventListener('click',()=>{$('giver').textContent='';$('recipient').textContent='';$('result').hidden=true;$('entry').hidden=false;$('form').reset();$('error').textContent='';personalCode='';showCode();$('name').focus()});
 </script></body></html>
